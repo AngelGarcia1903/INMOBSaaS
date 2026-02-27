@@ -14,9 +14,17 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-{
-    $this->call([
-        PropertySeeder::class,
-    ]);
-}
+    {
+        $this->call(TenantSeeder::class);
+        $this->call(PropertySeeder::class);
+
+        // Creamos tu usuario Asesor para las pruebas
+        \App\Models\User::create([
+            'tenant_id' => 1,
+            'name' => 'Asesor Juan',
+            'email' => 'asesor@inmosaas.com',
+            'password' => bcrypt('password'),
+            'role' => 'agent',
+        ]);
+    }
 }
